@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Realis Connect</title>
+  <link rel="icon" href="https://workspace.airealis.com/workspace/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo-lockup">
+      <img src="https://workspace.airealis.com/workspace/logo.png" alt="Realis">
+      <span class="realis">Realis</span> <span class="connect">Connect</span>
+    </div>
+  </header>
+  <main class="container" style="padding-bottom: 80px;">
+    <h2>Settings</h2>
+
+    <h3>Sharing tools</h3>
+    <div class="card">
+      <strong>Your link</strong>
+      <p>https://connect.airealis.com/andre</p>
+      <button class="btn btn-secondary" onclick="copyLink()">Copy</button>
+      <button class="btn btn-secondary" style="margin-left: 8px;">Download QR code</button>
+    </div>
+    <div class="card">
+      <strong>WhatsApp auto-reply</strong>
+      <textarea style="min-height: 70px;">Hi! Thank you for reaching out. I’m currently assisting other clients. My digital representative can answer your questions and help you get started. I’ll personally follow up with you.
+
+https://connect.airealis.com/andre</textarea>
+    </div>
+    <div class="card">
+      <strong>Email signature suggestion</strong>
+      <p style="font-size: 14px;">Andre De Britto<br>Real Estate Advisor<br>Questions? Talk to my AI: connect.airealis.com/andre</p>
+    </div>
+
+    <h3>Subscription</h3>
+    <div class="card">
+      <strong>Free plan</strong>
+      <p style="font-size: 14px;">50 conversations / month · Basic knowledge · Realis branding</p>
+      <button class="btn btn-primary" style="margin-top: 8px;">Upgrade to Pro (coming)</button>
+    </div>
+
+    <h3>Account</h3>
+    <a href="login.html" class="btn btn-ghost" style="width: 100%; text-align: left;">Sign out (prototype)</a>
+  </main>
+  <nav class="bottom-nav">
+    <a href="dashboard.html">My Connect</a>
+    <a href="knowledge.html">Knowledge</a>
+    <a href="conversations.html">Conversations</a>
+    <a href="settings.html" class="active">Settings</a>
+  </nav>
+  <script>
+    function copyLink() { navigator.clipboard.writeText('https://connect.airealis.com/andre'); alert('Copied'); }
+  </script>
+</body>
+</html>
