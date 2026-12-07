@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — Realis Connect</title>
+  <link rel="icon" href="https://workspace.airealis.com/workspace/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo-lockup">
+      <img src="https://workspace.airealis.com/workspace/logo.png" alt="Realis">
+      <span class="realis">Realis</span> <span class="connect">Connect</span>
+    </div>
+    <a href="index.html">← Back</a>
+  </header>
+  <main class="container">
+    <h1 style="text-align: center;">Create your Connect</h1>
+    <p style="text-align: center; color: var(--text-secondary);">Free to start. No credit card.</p>
+    <form id="signupForm" onsubmit="return handleSignup(event)">
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" required placeholder="Andre De Britto" value="Andre De Britto">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" required placeholder="you@example.com" value="andre@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Create account</button>
+    </form>
+    <p style="text-align: center; margin-top: 16px;">Already have an account? <a href="login.html">Sign in</a></p>
+    <div class="sim-label" style="margin-top: 24px; text-align: center;">Prototype — no real authentication</div>
+  </main>
+  <footer>
+    <a href="https://www.airealis.com" target="_blank">Explore Realis</a>
+  </footer>
+  <script>
+    function handleSignup(e) {
+      e.preventDefault();
+      localStorage.setItem('rc_user', JSON.stringify({name: 'Andre De Britto', email: 'andre@example.com'}));
+      window.location.href = 'onboarding.html';
+      return false;
+    }
+  </script>
+</body>
+</html>
