@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding — Realis Connect</title>
+  <link rel="icon" href="https://workspace.airealis.com/workspace/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo-lockup">
+      <img src="https://workspace.airealis.com/workspace/logo.png" alt="Realis">
+      <span class="realis">Realis</span> <span class="connect">Connect</span>
+    </div>
+    <span style="font-size: 14px; color: var(--text-secondary);">Step <span id="stepNum">1</span> of 3</span>
+  </header>
+  <main class="container">
+    <div id="step1">
+      <h2>Your profile</h2>
+      <p style="color: var(--text-secondary);">Only essentials. You can refine later.</p>
+      <div class="form-group">
+        <label>Full name</label>
+        <input id="name" value="Andre De Britto">
+      </div>
+      <div class="form-group">
+        <label>Professional title</label>
+        <input id="title" value="Real Estate Advisor">
+      </div>
+      <div class="form-group">
+        <label>Brokerage or company</label>
+        <input id="company" value="Realis Realty">
+      </div>
+      <div class="form-group">
+        <label>Location & service areas</label>
+        <input id="areas" value="Miami, South Florida">
+      </div>
+      <div class="form-group">
+        <label>Specializations</label>
+        <input id="specs" value="Luxury, New Construction, International Buyers">
+      </div>
+      <div class="form-group">
+        <label>Personalized link name</label>
+        <input id="slug" value="andre">
+        <small style="color: var(--text-secondary);">connect.airealis.com/<span id="slugPreview">andre</span></small>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="next(2)">Continue</button>
+    </div>
+    <div id="step2" style="display: none;">
+      <h2>Teach your Connect</h2>
+      <p style="color: var(--text-secondary);">Add any combination. We’ll extract and let you review.</p>
+      <div class="form-group">
+        <label>Website URL (optional)</label>
+        <input placeholder="https://yourwebsite.com">
+      </div>
+      <div class="form-group">
+        <label>Upload documents (PDF, DOCX, TXT) — simulated</label>
+        <input type="file" multiple disabled style="opacity: 0.6;">
+        <small>Prototype: upload simulated as processed</small>
+      </div>
+      <div class="form-group">
+        <label>Natural language instructions</label>
+        <textarea placeholder="I specialize in new construction in South Florida. Ask buyers about budget and timeline. Never guarantee returns. If they want a showing, collect contact info.">I specialize in new construction and luxury homes in South Florida. I work with international investors. Always ask about budget and timeline. Never provide investment return guarantees. If someone wants to schedule a showing, collect their contact information and offer to have me follow up.</textarea>
+      </div>
+      <div class="card">
+        <strong>Preview of extracted knowledge (simulated)</strong>
+        <ul style="font-size: 14px;">
+          <li>Specializes in luxury & new construction, South Florida</li>
+          <li>Works with international investors</li>
+          <li>Collects budget & timeline</li>
+          <li>Never guarantees returns</li>
+          <li>Captures contact for showings</li>
+        </ul>
+        <span class="badge badge-ready">Ready for review</span>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="next(3)">Approve & continue</button>
+    </div>
+    <div id="step3" style="display: none;">
+      <h2>Publish and share</h2>
+      <p>Your link is ready.</p>
+      <div class="card" style="text-align: center;">
+        <strong>connect.airealis.com/andre</strong>
+        <br><br>
+        <button class="btn btn-secondary" onclick="copyLink()">Copy link</button>
+        <button class="btn btn-secondary" style="margin-left: 8px;">Download QR</button>
+      </div>
+      <div class="card">
+        <strong>Suggested WhatsApp auto-reply</strong>
+        <textarea id="waMsg" style="min-height: 80px;">Hi! Thank you for reaching out. I’m currently assisting other clients. My digital representative can answer your questions and help you get started. I’ll personally follow up with you.
+
+https://connect.airealis.com/andre</textarea>
+        <button class="btn btn-ghost" style="margin-top: 8px;" onclick="alert('Copied (simulated)')">Copy message</button>
+      </div>
+      <a href="public.html" class="btn btn-primary" style="width: 100%; display: block; text-align: center; margin-top: 12px;">Preview public page</a>
+      <a href="dashboard.html" class="btn btn-secondary" style="width: 100%; display: block; text-align: center; margin-top: 8px;">Go to My Connect</a>
+    </div>
+  </main>
+  <footer>
+    <a href="https://www.airealis.com" target="_blank">Explore Realis</a>
+  </footer>
+  <script>
+    document.getElementById('slug').addEventListener('input', e => {
+      document.getElementById('slugPreview').textContent = e.target.value || 'andre';
+    });
+    function next(n) {
+      document.getElementById('step' + (n-1)).style.display = 'none';
+      document.getElementById('step' + n).style.display = 'block';
+      document.getElementById('stepNum').textContent = n;
+    }
+    function copyLink() {
+      navigator.clipboard.writeText('https://connect.airealis.com/andre');
+      alert('Link copied (simulated)');
+    }
+  </script>
+</body>
+</html>
