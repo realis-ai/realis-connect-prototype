@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andre De Britto — Realis Connect</title>
+  <link rel="icon" href="https://workspace.airealis.com/workspace/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div style="background: white; padding: 16px; text-align: center; border-bottom: 1px solid var(--border);">
+    <img src="https://workspace.airealis.com/workspace/logo.png" style="width: 72px; border-radius: 50%;">
+    <h2 style="margin: 8px 0 4px;">Andre De Britto</h2>
+    <p style="margin: 0; color: var(--text-secondary);">Real Estate Advisor · Realis Realty<br>Miami & South Florida</p>
+    <p style="margin: 12px 0 0; font-size: 15px;">Specializing in luxury homes, new construction and international buyers.</p>
+  </div>
+
+  <main class="container" style="padding-bottom: 100px;">
+    <div class="sim-label">Simulated AI conversation — visitor view</div>
+    <div id="chat" class="demo-chat">
+      <div class="chat-bubble ai">Hi, I’m Andre’s AI representative. How can I help you today?</div>
+    </div>
+    <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+      <button class="btn btn-secondary" style="font-size: 13px; padding: 8px 12px;" onclick="sendSuggested('I’m interested in buying a property.')">Buying a property</button>
+      <button class="btn btn-secondary" style="font-size: 13px; padding: 8px 12px;" onclick="sendSuggested('What areas do you specialize in?')">Areas served</button>
+      <button class="btn btn-secondary" style="font-size: 13px; padding: 8px 12px;" onclick="sendSuggested('I’d like to speak directly with you.')">Speak with Andre</button>
+    </div>
+    <form onsubmit="return sendMsg(event)" style="display: flex; gap: 8px;">
+      <input id="msg" placeholder="Type a message..." style="flex: 1;">
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+    <p style="text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 16px;">Powered by Realis Connect</p>
+  </main>
+
+  <script>
+    function addBubble(text, isAI) {
+      const div = document.createElement('div');
+      div.className = 'chat-bubble ' + (isAI ? 'ai' : 'user');
+      div.textContent = text;
+      document.getElementById('chat').appendChild(div);
+      document.getElementById('chat').scrollTop = 9999;
+    }
+    function sendSuggested(t) {
+      document.getElementById('msg').value = t;
+      sendMsg({preventDefault: () => {}});
+    }
+    function sendMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('msg');
+      const text = input.value.trim();
+      if (!text) return false;
+      addBubble(text, false);
+      input.value = '';
+      setTimeout(() => {
+        let reply = "Thanks for the message. I’m Andre’s AI representative and I’ll make sure he follows up with you personally.";
+        if (text.toLowerCase().includes('buy')) reply = "Andre helps buyers with luxury and new construction homes across Miami Beach, Brickell and Coral Gables. What’s your approximate budget and timeline?";
+        if (text.toLowerCase().includes('area')) reply = "Andre specializes in South Florida, with a focus on Miami, Miami Beach, Brickell, Coral Gables and nearby markets.";
+        if (text.toLowerCase().includes('speak') || text.toLowerCase().includes('contact')) reply = "I’d be happy to have Andre reach out. May I have your name, email and phone so he can follow up?";
+        addBubble(reply, true);
+      }, 600);
+      return false;
+    }
+  </script>
+</body>
+</html>
